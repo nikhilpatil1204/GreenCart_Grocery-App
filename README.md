@@ -459,7 +459,6 @@ Full Stack Developer | MERN Stack
 
 ## 🔗 Project Links
 
-* 🌐 **Live Application:** https://greencart-gs.vercel.app/
 * 🎨 **Frontend:** https://grren-cart-grocery-app.vercel.app/
 * ⚙️ **Backend:** https://greencart-backend-phi-mocha.vercel.app/
 
