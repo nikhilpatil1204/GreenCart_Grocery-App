@@ -1,22 +1,22 @@
-﻿# 🛒 GreenCart – Grocery Shopping App
+# 🛒 GreenCart – Grocery Shopping App
 
-GreenCart is a full-stack grocery shopping web application built using the **MERN Stack**. It allows users to browse grocery products, add products to their cart, place orders, and manage their accounts.
+GreenCart is a full-stack grocery shopping web application built using the **MERN Stack**. It provides a complete online grocery shopping experience where users can browse products, manage their cart, place orders, and make payments using **Stripe**.
 
-The project includes a separate **frontend** and **backend**, with both deployed on Vercel.
+The application also includes a dedicated **Seller/Admin Dashboard** for managing products, orders, and the grocery store.
 
 ## 🚀 Live Demo
 
-### 🌐 Full Application
+### 🌐 Main Application
 
-[GreenCart Grocery App](https://greencart-gs.vercel.app/)
+https://greencart-gs.vercel.app/
 
 ### 🎨 Frontend
 
-[Frontend Deployment](https://grren-cart-grocery-app.vercel.app/)
+https://grren-cart-grocery-app.vercel.app/
 
 ### ⚙️ Backend
 
-[Backend Deployment](https://greencart-backend-phi-mocha.vercel.app/)
+https://greencart-backend-phi-mocha.vercel.app/
 
 ---
 
@@ -28,33 +28,63 @@ The project includes a separate **frontend** and **backend**, with both deployed
 * JWT-based authentication
 * Secure cookie-based authentication
 * Browse grocery products
-* Search and filter products
+* Search products
+* Browse products by category
 * View product details
 * Add products to cart
 * Update cart quantities
 * Remove products from cart
 * Place orders
+* Stripe payment integration
 * View order details
 * User logout
 
-### 🛍️ Shopping Features
+### 💳 Payment Gateway
 
-* Product categories
-* Product images
-* Product descriptions
-* Product pricing
-* Shopping cart
-* Order management
-* Responsive grocery shopping interface
+GreenCart uses **Stripe** for secure online payments.
 
-### 👨‍💼 Seller Features
+Features include:
 
-* Seller authentication
+* Stripe Checkout/payment integration
+* Secure payment processing
+* Payment confirmation
+* Order creation after successful payment
+* Stripe webhook integration for payment events
+
+### 🛍️ Seller / Admin Dashboard
+
+GreenCart includes a dedicated **Seller/Admin Dashboard** that allows the administrator to manage the grocery store.
+
+Admin features include:
+
+* Admin/Seller login
+* Seller dashboard
 * Add new products
 * Upload product images
 * Manage products
-* View orders
-* Manage grocery inventory
+* View product inventory
+* View customer orders
+* Manage orders
+* Monitor store activity
+
+### 📦 Product Management
+
+* Add products
+* Product categories
+* Product descriptions
+* Product pricing
+* Product images
+* Product quantity/inventory
+* Update product information
+* Delete products
+
+### 📋 Order Management
+
+* View customer orders
+* View order details
+* Track order information
+* Manage order status
+* Payment status
 
 ---
 
@@ -78,14 +108,22 @@ The project includes a separate **frontend** and **backend**, with both deployed
 * JWT
 * Cookie Parser
 * Multer
-* Cloudinary
 * CORS
+
+### Payment
+
+* Stripe
+
+### Image Storage
+
+* Cloudinary
 
 ### Deployment
 
 * Vercel
 * MongoDB Atlas
 * Cloudinary
+* Stripe
 
 ---
 
@@ -127,6 +165,7 @@ GreenCart/
 Create a `.env` file inside the frontend folder:
 
 ```env
+VITE_CURRENCY=
 VITE_BACKEND_URL=your_backend_url
 ```
 
@@ -135,16 +174,163 @@ VITE_BACKEND_URL=your_backend_url
 Create a `.env` file inside the backend folder:
 
 ```env
-MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=
+NODE_ENV=
 
-JWT_SECRET=your_jwt_secret
+# Admin / Seller Credentials
+SELLER_EMAIL=
+SELLER_PASSWORD=
 
-CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
-CLOUDINARY_API_KEY=your_cloudinary_api_key
-CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+# Cloudinary
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+
+# MongoDB Setup
+MONGODB_URI=
+
+# Stripe Setup
+STRIPE_PUBLISHABLE_KEY=
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRETS=
 ```
 
-> ⚠️ Never upload your `.env` file or secret keys to GitHub.
+> ⚠️ **Important:** Never upload your `.env` file to GitHub. Keep API keys, passwords, database credentials, JWT secrets, and Stripe secrets private.
+
+Add `.env` to your `.gitignore` file:
+
+```gitignore
+.env
+.env.local
+.env.production
+```
+
+---
+
+## 💳 Stripe Payment Integration
+
+GreenCart integrates **Stripe** as its payment gateway.
+
+The payment flow works approximately as follows:
+
+```text
+Customer
+   │
+   ▼
+Shopping Cart
+   │
+   ▼
+Checkout
+   │
+   ▼
+Stripe Payment
+   │
+   ├── Payment Successful
+   │          │
+   │          ▼
+   │      Create Order
+   │          │
+   │          ▼
+   │      Order Dashboard
+   │
+   └── Payment Failed
+              │
+              ▼
+        Payment Error
+```
+
+Stripe webhooks are also used to receive payment-related events from Stripe.
+
+---
+
+## 🔒 Authentication
+
+GreenCart uses **JWT (JSON Web Token)** authentication.
+
+### User Authentication
+
+1. User registers or logs in.
+2. Backend verifies the credentials.
+3. A JWT token is generated.
+4. The token is stored using cookies.
+5. Protected API routes verify the JWT.
+6. Authorized users can access protected features.
+
+### Seller/Admin Authentication
+
+The application has a separate seller/admin authentication system.
+
+The seller can access the dashboard using the configured seller credentials.
+
+```env
+SELLER_EMAIL=
+SELLER_PASSWORD=
+```
+
+---
+
+## 🛠️ Seller/Admin Dashboard
+
+The Seller/Admin Dashboard provides administrative control over the grocery application.
+
+```text
+Seller/Admin
+      │
+      ▼
+Admin Dashboard
+      │
+      ├── Product Management
+      │      ├── Add Product
+      │      ├── Update Product
+      │      └── Delete Product
+      │
+      ├── Inventory Management
+      │
+      └── Order Management
+             ├── View Orders
+             └── Update Order Status
+```
+
+This allows the seller/admin to manage the application's products and customer orders from a centralized dashboard.
+
+---
+
+## ☁️ Cloudinary Image Upload
+
+GreenCart uses **Cloudinary** for product image storage.
+
+The upload process uses:
+
+* **Multer** – handles image/file uploads
+* **Cloudinary** – stores and delivers product images
+
+Required environment variables:
+
+```env
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+```
+
+---
+
+## 🗄️ Database
+
+The application uses **MongoDB** with **Mongoose** for database management.
+
+MongoDB stores application data such as:
+
+* User information
+* Products
+* Cart data
+* Orders
+* Payment/order information
+
+Required environment variable:
+
+```env
+MONGODB_URI=
+```
 
 ---
 
@@ -190,7 +376,7 @@ npm install
 npm run server
 ```
 
-The frontend will normally run on:
+The frontend will normally run at:
 
 ```text
 http://localhost:5173
@@ -198,60 +384,46 @@ http://localhost:5173
 
 ---
 
-## 🔄 Application Flow
+## 🔄 Application Architecture
 
 ```text
-User
-  │
-  ▼
-React Frontend
-  │
-  │ Axios API Requests
-  ▼
-Express.js Backend
-  │
-  ├── Authentication
-  ├── Products
-  ├── Cart
-  └── Orders
-  │
-  ▼
-MongoDB Database
-
-Product Images
-      │
-      ▼
-  Cloudinary
+                    ┌──────────────────┐
+                    │      User        │
+                    └────────┬─────────┘
+                             │
+                             ▼
+                    ┌──────────────────┐
+                    │ React Frontend   │
+                    │   + Tailwind     │
+                    └────────┬─────────┘
+                             │
+                         Axios API
+                             │
+                             ▼
+                    ┌──────────────────┐
+                    │ Express Backend  │
+                    │    + Node.js     │
+                    └─────┬─────┬──────┘
+                          │     │
+              ┌───────────┘     └────────────┐
+              ▼                              ▼
+      ┌──────────────┐               ┌──────────────┐
+      │   MongoDB    │               │  Cloudinary  │
+      │   Database   │               │    Images    │
+      └──────────────┘               └──────────────┘
+                          │
+                          ▼
+                   ┌──────────────┐
+                   │    Stripe    │
+                   │   Payments   │
+                   └──────────────┘
 ```
-
----
-
-## 🔒 Authentication
-
-GreenCart uses **JWT (JSON Web Token)** authentication.
-
-After login:
-
-1. User credentials are verified.
-2. A JWT token is generated.
-3. The token is stored securely using cookies.
-4. Protected API routes verify the token.
-5. Authorized users can access cart, orders, and other protected features.
-
----
-
-## ☁️ Image Upload
-
-Product images are uploaded using:
-
-* **Multer** – handles file uploads
-* **Cloudinary** – stores and serves product images
 
 ---
 
 ## 📱 Responsive Design
 
-The application is designed to work across different screen sizes, including:
+The application is designed to work across different screen sizes:
 
 * 💻 Desktop
 * 📱 Mobile
@@ -261,14 +433,15 @@ The application is designed to work across different screen sizes, including:
 
 ## 🎯 Future Improvements
 
-* Online payment integration
 * Product reviews and ratings
 * Wishlist functionality
 * Order tracking
-* Admin dashboard
-* Advanced product filtering
 * Email notifications
-* Improved seller analytics
+* Advanced product filtering
+* Seller analytics
+* Discount and coupon system
+* Improved admin dashboard
+* Multiple payment options
 
 ---
 
@@ -280,13 +453,19 @@ Full Stack Developer | MERN Stack
 
 ---
 
-## ⭐ Project
+## ⭐ Project Links
 
-If you like this project, consider giving the repository a ⭐ on GitHub.
+🌐 **Live Application:**
+https://greencart-gs.vercel.app/
 
-### 🔗 Project Links
+🎨 **Frontend:**
+https://grren-cart-grocery-app.vercel.app/
 
-* **Live App:** https://greencart-gs.vercel.app/
-* **Frontend:** https://grren-cart-grocery-app.vercel.app/
-* **Backend:** https://greencart-backend-phi-mocha.vercel.app/
+⚙️ **Backend:**
+https://greencart-backend-phi-mocha.vercel.app/
 
+---
+
+## ⭐ Support
+
+If you found this project useful or interesting, consider giving the repository a ⭐ on GitHub.
