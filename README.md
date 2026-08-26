@@ -1,8 +1,12 @@
 # 🛒 GreenCart – Grocery Shopping App
 
-GreenCart is a full-stack grocery shopping web application built using the **MERN Stack**. It provides a complete online grocery shopping experience where users can browse products, manage their cart, place orders, and make payments using **Stripe**.
+GreenCart is a **full-stack grocery shopping web application** built using the **MERN Stack**.
 
-The application also includes a dedicated **Seller/Admin Dashboard** for managing products, orders, and the grocery store.
+The application allows users to browse grocery products, add products to their cart, place orders, and make secure online payments using **Stripe**.
+
+It also includes a dedicated **Seller/Admin Dashboard** for managing products, inventory, and customer orders.
+
+---
 
 ## 🚀 Live Demo
 
@@ -10,11 +14,11 @@ The application also includes a dedicated **Seller/Admin Dashboard** for managin
 
 https://greencart-gs.vercel.app/
 
-### 🎨 Frontend
+### 🎨 Frontend Deployment
 
 https://grren-cart-grocery-app.vercel.app/
 
-### ⚙️ Backend
+### ⚙️ Backend Deployment
 
 https://greencart-backend-phi-mocha.vercel.app/
 
@@ -35,37 +39,27 @@ https://greencart-backend-phi-mocha.vercel.app/
 * Update cart quantities
 * Remove products from cart
 * Place orders
-* Stripe payment integration
+* Stripe online payment
 * View order details
 * User logout
 
-### 💳 Payment Gateway
-
-GreenCart uses **Stripe** for secure online payments.
-
-Features include:
-
-* Stripe Checkout/payment integration
-* Secure payment processing
-* Payment confirmation
-* Order creation after successful payment
-* Stripe webhook integration for payment events
-
 ### 🛍️ Seller / Admin Dashboard
 
-GreenCart includes a dedicated **Seller/Admin Dashboard** that allows the administrator to manage the grocery store.
+GreenCart includes a dedicated **Seller/Admin Dashboard** for managing the grocery store.
 
-Admin features include:
+Admin/Seller can:
 
-* Admin/Seller login
-* Seller dashboard
+* Login securely
+* Access the seller dashboard
 * Add new products
 * Upload product images
 * Manage products
-* View product inventory
+* Update product information
+* Delete products
+* Manage product inventory
 * View customer orders
-* Manage orders
-* Monitor store activity
+* View order details
+* Update order status
 
 ### 📦 Product Management
 
@@ -73,18 +67,61 @@ Admin features include:
 * Product categories
 * Product descriptions
 * Product pricing
+* Product quantity
 * Product images
-* Product quantity/inventory
-* Update product information
+* Update products
 * Delete products
 
 ### 📋 Order Management
 
 * View customer orders
 * View order details
-* Track order information
 * Manage order status
-* Payment status
+* Track payment information
+* Manage customer orders
+
+---
+
+## 💳 Stripe Payment Gateway
+
+GreenCart uses **Stripe** as the payment gateway.
+
+The application supports:
+
+* Secure online payments
+* Stripe Checkout
+* Payment processing
+* Payment confirmation
+* Stripe webhook integration
+* Order creation after successful payment
+
+### Payment Flow
+
+```text
+Customer
+   │
+   ▼
+Shopping Cart
+   │
+   ▼
+Checkout
+   │
+   ▼
+Stripe Payment
+   │
+   ├── Payment Successful
+   │          │
+   │          ▼
+   │      Create Order
+   │          │
+   │          ▼
+   │      Order Dashboard
+   │
+   └── Payment Failed
+              │
+              ▼
+        Payment Error
+```
 
 ---
 
@@ -153,6 +190,7 @@ GreenCart/
 │   ├── server.js
 │   └── package.json
 │
+├── .gitignore
 └── README.md
 ```
 
@@ -165,8 +203,8 @@ GreenCart/
 Create a `.env` file inside the frontend folder:
 
 ```env
-VITE_CURRENCY=
-VITE_BACKEND_URL=your_backend_url
+VITE_CURRENCY="your_currency"
+VITE_BACKEND_URL="your_backend_url"
 ```
 
 ### Backend
@@ -174,72 +212,83 @@ VITE_BACKEND_URL=your_backend_url
 Create a `.env` file inside the backend folder:
 
 ```env
-JWT_SECRET=
-NODE_ENV=
+JWT_SECRET="your_jwt_secret"
+NODE_ENV="your_node_environment"
 
 # Admin / Seller Credentials
-SELLER_EMAIL=
-SELLER_PASSWORD=
+SELLER_EMAIL="your_seller_email"
+SELLER_PASSWORD="your_seller_password"
 
 # Cloudinary
-CLOUDINARY_CLOUD_NAME=
-CLOUDINARY_API_KEY=
-CLOUDINARY_API_SECRET=
+CLOUDINARY_CLOUD_NAME="your_cloudinary_cloud_name"
+CLOUDINARY_API_KEY="your_cloudinary_api_key"
+CLOUDINARY_API_SECRET="your_cloudinary_api_secret"
 
 # MongoDB Setup
-MONGODB_URI=
+MONGODB_URI="your_mongodb_uri"
 
 # Stripe Setup
-STRIPE_PUBLISHABLE_KEY=
-STRIPE_SECRET_KEY=
-STRIPE_WEBHOOK_SECRETS=
+STRIPE_PUBLISHABLE_KEY="your_stripe_publishable_key"
+STRIPE_SECRET_KEY="your_stripe_secret_key"
+STRIPE_WEBHOOK_SECRETS="your_stripe_webhook_secret"
 ```
 
-> ⚠️ **Important:** Never upload your `.env` file to GitHub. Keep API keys, passwords, database credentials, JWT secrets, and Stripe secrets private.
+> ⚠️ **Important:** Never upload your `.env` file to GitHub. Keep your API keys, passwords, database credentials, JWT secret, Cloudinary credentials, and Stripe secret keys private.
 
-Add `.env` to your `.gitignore` file:
+---
+
+## 🚫 Git Ignore
+
+The project uses the following `.gitignore` configuration:
 
 ```gitignore
+node_modules/
 .env
 .env.local
-.env.production
+dist/
+build/
+```
+
+This prevents sensitive environment variables and generated files from being uploaded to GitHub.
+
+---
+
+## ☁️ Cloudinary Image Upload
+
+GreenCart uses **Cloudinary** to store product images.
+
+The application uses:
+
+* **Multer** for handling file uploads
+* **Cloudinary** for image storage and delivery
+
+Required environment variables:
+
+```env
+CLOUDINARY_CLOUD_NAME="your_cloudinary_cloud_name"
+CLOUDINARY_API_KEY="your_cloudinary_api_key"
+CLOUDINARY_API_SECRET="your_cloudinary_api_secret"
 ```
 
 ---
 
-## 💳 Stripe Payment Integration
+## 🗄️ MongoDB Database
 
-GreenCart integrates **Stripe** as its payment gateway.
+GreenCart uses **MongoDB** with **Mongoose** for database management.
 
-The payment flow works approximately as follows:
+The database stores:
 
-```text
-Customer
-   │
-   ▼
-Shopping Cart
-   │
-   ▼
-Checkout
-   │
-   ▼
-Stripe Payment
-   │
-   ├── Payment Successful
-   │          │
-   │          ▼
-   │      Create Order
-   │          │
-   │          ▼
-   │      Order Dashboard
-   │
-   └── Payment Failed
-              │
-              ▼
-        Payment Error
+* User information
+* Products
+* Cart data
+* Orders
+* Payment/order information
+
+Required environment variable:
+
+```env
+MONGODB_URI="your_mongodb_uri"
 ```
-
-Stripe webhooks are also used to receive payment-related events from Stripe.
 
 ---
 
@@ -251,30 +300,30 @@ GreenCart uses **JWT (JSON Web Token)** authentication.
 
 1. User registers or logs in.
 2. Backend verifies the credentials.
-3. A JWT token is generated.
-4. The token is stored using cookies.
-5. Protected API routes verify the JWT.
+3. JWT token is generated.
+4. Token is stored using cookies.
+5. Protected routes verify the JWT.
 6. Authorized users can access protected features.
 
 ### Seller/Admin Authentication
 
 The application has a separate seller/admin authentication system.
 
-The seller can access the dashboard using the configured seller credentials.
+Seller credentials are configured through environment variables:
 
 ```env
-SELLER_EMAIL=
-SELLER_PASSWORD=
+SELLER_EMAIL="your_seller_email"
+SELLER_PASSWORD="your_seller_password"
 ```
 
 ---
 
 ## 🛠️ Seller/Admin Dashboard
 
-The Seller/Admin Dashboard provides administrative control over the grocery application.
+The Seller/Admin Dashboard provides centralized control over the grocery application.
 
 ```text
-Seller/Admin
+Seller / Admin
       │
       ▼
 Admin Dashboard
@@ -291,45 +340,41 @@ Admin Dashboard
              └── Update Order Status
 ```
 
-This allows the seller/admin to manage the application's products and customer orders from a centralized dashboard.
-
 ---
 
-## ☁️ Cloudinary Image Upload
+## 🔄 Application Architecture
 
-GreenCart uses **Cloudinary** for product image storage.
-
-The upload process uses:
-
-* **Multer** – handles image/file uploads
-* **Cloudinary** – stores and delivers product images
-
-Required environment variables:
-
-```env
-CLOUDINARY_CLOUD_NAME=
-CLOUDINARY_API_KEY=
-CLOUDINARY_API_SECRET=
-```
-
----
-
-## 🗄️ Database
-
-The application uses **MongoDB** with **Mongoose** for database management.
-
-MongoDB stores application data such as:
-
-* User information
-* Products
-* Cart data
-* Orders
-* Payment/order information
-
-Required environment variable:
-
-```env
-MONGODB_URI=
+```text
+                    ┌──────────────────┐
+                    │      User        │
+                    └────────┬─────────┘
+                             │
+                             ▼
+                    ┌──────────────────┐
+                    │ React Frontend   │
+                    │   + Tailwind     │
+                    └────────┬─────────┘
+                             │
+                         Axios API
+                             │
+                             ▼
+                    ┌──────────────────┐
+                    │ Express Backend  │
+                    │    + Node.js     │
+                    └─────┬─────┬──────┘
+                          │     │
+              ┌───────────┘     └────────────┐
+              ▼                              ▼
+      ┌──────────────┐               ┌──────────────┐
+      │   MongoDB    │               │  Cloudinary  │
+      │   Database   │               │    Images    │
+      └──────────────┘               └──────────────┘
+                          │
+                          ▼
+                   ┌──────────────┐
+                   │    Stripe    │
+                   │   Payments   │
+                   └──────────────┘
 ```
 
 ---
@@ -384,46 +429,9 @@ http://localhost:5173
 
 ---
 
-## 🔄 Application Architecture
-
-```text
-                    ┌──────────────────┐
-                    │      User        │
-                    └────────┬─────────┘
-                             │
-                             ▼
-                    ┌──────────────────┐
-                    │ React Frontend   │
-                    │   + Tailwind     │
-                    └────────┬─────────┘
-                             │
-                         Axios API
-                             │
-                             ▼
-                    ┌──────────────────┐
-                    │ Express Backend  │
-                    │    + Node.js     │
-                    └─────┬─────┬──────┘
-                          │     │
-              ┌───────────┘     └────────────┐
-              ▼                              ▼
-      ┌──────────────┐               ┌──────────────┐
-      │   MongoDB    │               │  Cloudinary  │
-      │   Database   │               │    Images    │
-      └──────────────┘               └──────────────┘
-                          │
-                          ▼
-                   ┌──────────────┐
-                   │    Stripe    │
-                   │   Payments   │
-                   └──────────────┘
-```
-
----
-
 ## 📱 Responsive Design
 
-The application is designed to work across different screen sizes:
+GreenCart is designed to work across different screen sizes:
 
 * 💻 Desktop
 * 📱 Mobile
@@ -440,8 +448,8 @@ The application is designed to work across different screen sizes:
 * Advanced product filtering
 * Seller analytics
 * Discount and coupon system
-* Improved admin dashboard
 * Multiple payment options
+* Enhanced admin dashboard
 
 ---
 
@@ -453,19 +461,14 @@ Full Stack Developer | MERN Stack
 
 ---
 
-## ⭐ Project Links
+## 🔗 Project Links
 
-🌐 **Live Application:**
-https://greencart-gs.vercel.app/
-
-🎨 **Frontend:**
-https://grren-cart-grocery-app.vercel.app/
-
-⚙️ **Backend:**
-https://greencart-backend-phi-mocha.vercel.app/
+* 🌐 **Live Application:** https://greencart-gs.vercel.app/
+* 🎨 **Frontend:** https://grren-cart-grocery-app.vercel.app/
+* ⚙️ **Backend:** https://greencart-backend-phi-mocha.vercel.app/
 
 ---
 
 ## ⭐ Support
 
-If you found this project useful or interesting, consider giving the repository a ⭐ on GitHub.
+If you like this project, consider giving the repository a ⭐ on GitHub.
