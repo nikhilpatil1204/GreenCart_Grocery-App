@@ -10,10 +10,6 @@ It also includes a dedicated **Seller/Admin Dashboard** for managing products, i
 
 ## 🚀 Live Demo
 
-### 🌐 Main Application
-
-https://greencart-gs.vercel.app/
-
 ### 🎨 Frontend Deployment
 
 https://grren-cart-grocery-app.vercel.app/
